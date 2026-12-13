@@ -181,6 +181,9 @@ async def run_case(case, rep):
     return {
         "model": os.environ.get("GEMMA_MODEL", "gemma-4-e2b"),
         "sdk": "strands",
+        "match_adk": os.environ.get("GEMMA_MATCH_ADK", "1") == "1",
+        "retry_empty": os.environ.get("GEMMA_RETRY_EMPTY", "1") == "1",
+        "diff_tool": os.environ.get("GEMMA_DIFF_TOOL", "1") == "1",
         "case": case["id"],
         "rep": rep,
         "pass": ok,

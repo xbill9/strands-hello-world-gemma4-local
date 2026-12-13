@@ -2,62 +2,108 @@
 
 The ADK hello world agent from [adk-hello-world-gemma4-local](https://github.com/xbill9/adk-hello-world-gemma4-local), rebuilt on [Strands Agents](https://github.com/strands-agents/sdk-python) and run against the same Gemma 4 E2B on the same llama-server: a 4 GB GTX 1650 Ti, QAT Q4_0 weights with a QAT drafter for speculative decoding.
 
-Same tools (`agents/hello_gemma/tools.py`, copied unchanged), same instruction, same two switches, and the same 10-case eval scored by the same code. Only the agent SDK differs: Strands reaches llama-server's OpenAI-compatible endpoint through its own `OpenAIModel`, ADK through LiteLLM.
+Same tools (`agents/hello_gemma/tools.py`, copied unchanged), same instruction, same two switches, and the same 10-case eval scored by the same code, on both Gemma 4 E2B and E4B. Strands reaches llama-server's OpenAI-compatible endpoint through its own `OpenAIModel`, ADK through LiteLLM.
+
+By default the Strands agent sends llama-server the request ADK sends (`GEMMA_MATCH_ADK=1`), so the comparison isolates the agent loop. `eval/capture.py` sits between an SDK and the server and logs each request body; with the match on, Strands' requests are identical to ADK's apart from an explicit `"stream": false`, which is the server's default. With `GEMMA_MATCH_ADK=0` Strands sends its own request, which differs from ADK's in four ways:
+
+- it streams the response;
+- its system prompt is the instruction alone, where ADK appends *You are an agent. Your internal name is "weather_time_agent". The description about you is "…".*;
+- its tool schemas move each argument's docstring line into the parameter's description, where ADK sends the whole docstring as the tool description and titled parameters with no description;
+- it sends the user's text as a list of parts, where ADK sends a string.
+
+Neither SDK sends sampling parameters, so both run at the server's defaults (Gemma 4's generation_config).
 
 ## Run it
 
 ```
-make install        # strands-agents[openai], system python3
-make serve          # Gemma 4 E2B on :8080 (serve.sh, shared with the ADK rig; needs the gemma4-dev 1650 Ti rig's tpu.env)
-make run            # chat in the terminal
-make test           # offline tests of the tools
-make eval-all       # 3 settings x 10 cases x 20 runs into results/
-make report         # results/RESULTS.md, beside the ADK rig's results
+make install                 # strands-agents[openai], system python3
+make serve [M=e4b]           # Gemma 4 E2B (default) or E4B on :8080 (serve.sh, shared with the ADK rig; needs the gemma4-dev 1650 Ti rigs' tpu.env)
+make run [M=e4b] [MATCH=0]   # chat in the terminal
+make test                    # offline tests of the tools
+make eval-all [M=e4b] [MATCH=0]   # 3 settings x 10 cases x 20 runs into results/ (MATCH=0: results/native-*)
+make report                  # results/RESULTS.md, beside the ADK rig's results
+make weather                 # how often E4B calls get_weather, per request shape
 ```
 
 Switches, read by `agents/hello_gemma/agent.py`:
 
+- `GEMMA_MATCH_ADK=1` (default): send ADK's request, as above.
 - `GEMMA_RETRY_EMPTY=1` (default): when a model turn comes back with no text and no tool call, ask again, up to twice. Done in `RetryEmptyOpenAIModel.stream`.
 - `GEMMA_DIFF_TOOL=1` (default): also offer `get_time_difference`, so the hours between two cities come from code.
 
 ## Results
 
-Gemma 4 E2B, 200 runs per row (10 cases x 20), each run a new Strands `Agent`. The ADK rows are the ADK rig's published results on the same server and model.
+200 runs per row (10 cases x 20), each run a new Strands `Agent`. The ADK rows are the ADK rig's published results on the same server, models and cases. "ADK request" is Strands with `GEMMA_MATCH_ADK=1`, "own request" with 0.
 
 | Setting | SDK | Passed | city | alias | iana | weather | both | no-tool | unknown | follow-up | two-cities | difference | Median s per case |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| hello world (2 tools) | Strands | 180/200 | 16 | 19 | 18 | 20 | 20 | 20 | 20 | 17 | 14 | 16 | 0.94 |
-| hello world (2 tools) | ADK | 190/200 | 19 | 20 | 20 | 19 | 20 | 20 | 20 | 19 | 16 | 17 | 0.95 |
-| + retry empty turns | Strands | 197/200 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 18 | 19 | 0.95 |
-| + retry empty turns | ADK | 199/200 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 19 | 0.95 |
-| + retry + get_time_difference | Strands | 199/200 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 19 | 20 | 0.91 |
-| + retry + get_time_difference | ADK | 199/200 | 20 | 20 | 20 | 19 | 20 | 20 | 20 | 20 | 20 | 20 | 0.91 |
+| E2B hello world (2 tools) | Strands (ADK request) | 192/200 | 20 | 20 | 19 | 20 | 20 | 20 | 20 | 20 | 16 | 17 | 0.96 |
+| E2B hello world (2 tools) | Strands (own request) | 180/200 | 16 | 19 | 18 | 20 | 20 | 20 | 20 | 17 | 14 | 16 | 0.94 |
+| E2B hello world (2 tools) | ADK | 190/200 | 19 | 20 | 20 | 19 | 20 | 20 | 20 | 19 | 16 | 17 | 0.95 |
+| E2B + retry empty turns | Strands (ADK request) | 198/200 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 18 | 0.97 |
+| E2B + retry empty turns | Strands (own request) | 197/200 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 18 | 19 | 0.95 |
+| E2B + retry empty turns | ADK | 199/200 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 19 | 0.95 |
+| E2B + retry + get_time_difference | Strands (ADK request) | 197/200 | 20 | 18 | 20 | 20 | 20 | 20 | 20 | 20 | 19 | 20 | 0.96 |
+| E2B + retry + get_time_difference | Strands (own request) | 199/200 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 19 | 20 | 0.91 |
+| E2B + retry + get_time_difference | ADK | 199/200 | 20 | 20 | 20 | 19 | 20 | 20 | 20 | 20 | 20 | 20 | 0.91 |
+| E4B hello world (2 tools) | Strands (ADK request) | 150/200 | 11 | 16 | 13 | 7 | 16 | 20 | 19 | 12 | 18 | 18 | 1.48 |
+| E4B hello world (2 tools) | Strands (own request) | 161/200 | 10 | 14 | 13 | 19 | 19 | 20 | 17 | 12 | 17 | 20 | 1.54 |
+| E4B hello world (2 tools) | ADK | 162/200 | 19 | 15 | 14 | 13 | 19 | 20 | 19 | 15 | 18 | 10 | 1.53 |
+| E4B + retry empty turns | Strands (ADK request) | 182/200 | 20 | 19 | 20 | 9 | 19 | 20 | 20 | 20 | 20 | 15 | 1.60 |
+| E4B + retry empty turns | Strands (own request) | 176/200 | 19 | 20 | 19 | 12 | 19 | 20 | 20 | 17 | 18 | 12 | 1.57 |
+| E4B + retry empty turns | ADK | 175/200 | 20 | 20 | 20 | 8 | 20 | 20 | 20 | 20 | 20 | 7 | 1.56 |
+| E4B + retry + get_time_difference | Strands (ADK request) | 185/200 | 20 | 17 | 20 | 8 | 20 | 20 | 20 | 20 | 20 | 20 | 1.59 |
+| E4B + retry + get_time_difference | Strands (own request) | 185/200 | 19 | 17 | 19 | 14 | 17 | 20 | 20 | 19 | 20 | 20 | 1.47 |
+| E4B + retry + get_time_difference | ADK | 186/200 | 20 | 20 | 19 | 9 | 19 | 20 | 20 | 20 | 20 | 19 | 1.51 |
 
 Failures by kind:
 
 | Setting | SDK | empty reply after tool calls | no tool call | wrong hour difference | tool-call markup in the reply | wrong or extra tool calls | other |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| hello world (2 tools) | Strands | 12 | 0 | 1 | 0 | 0 | 7 |
-| hello world (2 tools) | ADK | 6 | 1 | 3 | 0 | 0 | 0 |
-| + retry empty turns | Strands | 0 | 0 | 1 | 0 | 0 | 2 |
-| + retry empty turns | ADK | 0 | 0 | 1 | 0 | 0 | 0 |
-| + retry + get_time_difference | Strands | 0 | 0 | 0 | 0 | 0 | 1 |
-| + retry + get_time_difference | ADK | 0 | 0 | 0 | 0 | 1 | 0 |
+| E2B hello world (2 tools) | Strands (ADK request) | 8 | 0 | 0 | 0 | 0 | 0 |
+| E2B hello world (2 tools) | Strands (own request) | 12 | 0 | 1 | 0 | 0 | 7 |
+| E2B hello world (2 tools) | ADK | 6 | 1 | 3 | 0 | 0 | 0 |
+| E2B + retry empty turns | Strands (ADK request) | 0 | 0 | 2 | 0 | 0 | 0 |
+| E2B + retry empty turns | Strands (own request) | 0 | 0 | 1 | 0 | 0 | 2 |
+| E2B + retry empty turns | ADK | 0 | 0 | 1 | 0 | 0 | 0 |
+| E2B + retry + get_time_difference | Strands (ADK request) | 0 | 0 | 0 | 0 | 0 | 3 |
+| E2B + retry + get_time_difference | Strands (own request) | 0 | 0 | 0 | 0 | 0 | 1 |
+| E2B + retry + get_time_difference | ADK | 0 | 0 | 0 | 0 | 1 | 0 |
+| E4B hello world (2 tools) | Strands (ADK request) | 21 | 18 | 2 | 1 | 1 | 7 |
+| E4B hello world (2 tools) | Strands (own request) | 31 | 1 | 0 | 0 | 0 | 7 |
+| E4B hello world (2 tools) | ADK | 20 | 8 | 9 | 1 | 0 | 0 |
+| E4B + retry empty turns | Strands (ADK request) | 1 | 11 | 5 | 0 | 0 | 1 |
+| E4B + retry empty turns | Strands (own request) | 2 | 9 | 8 | 0 | 0 | 5 |
+| E4B + retry empty turns | ADK | 0 | 12 | 13 | 0 | 0 | 0 |
+| E4B + retry + get_time_difference | Strands (ADK request) | 3 | 12 | 0 | 0 | 0 | 0 |
+| E4B + retry + get_time_difference | Strands (own request) | 4 | 9 | 0 | 0 | 0 | 2 |
+| E4B + retry + get_time_difference | ADK | 2 | 11 | 0 | 0 | 1 | 0 |
 
-Fisher exact test, two-sided, on passed / failed runs, Strands against ADK at each setting. The 20 runs of a case share its question, so the runs are not fully independent: read the p values as a guide.
+Fisher exact test, two-sided, on passed / failed runs, each Strands variant against ADK at each setting. The 20 runs of a case share its question, so the runs are not fully independent: read the p values as a guide.
 
-- e2b: Strands 180/200 vs ADK 190/200: p = 0.0861
-- e2b-retry: Strands 197/200 vs ADK 199/200: p = 0.623
-- e2b-retry-difftool: Strands 199/200 vs ADK 199/200: p = 1
+- e2b: Strands (ADK request) 192/200 vs ADK 190/200: p = 0.81
+- e2b: Strands (own request) 180/200 vs ADK 190/200: p = 0.0861
+- e2b-retry: Strands (ADK request) 198/200 vs ADK 199/200: p = 1
+- e2b-retry: Strands (own request) 197/200 vs ADK 199/200: p = 0.623
+- e2b-retry-difftool: Strands (ADK request) 197/200 vs ADK 199/200: p = 0.623
+- e2b-retry-difftool: Strands (own request) 199/200 vs ADK 199/200: p = 1
+- e4b: Strands (ADK request) 150/200 vs ADK 162/200: p = 0.184
+- e4b: Strands (own request) 161/200 vs ADK 162/200: p = 1
+- e4b-retry: Strands (ADK request) 182/200 vs ADK 175/200: p = 0.333
+- e4b-retry: Strands (own request) 176/200 vs ADK 175/200: p = 1
+- e4b-retry-difftool: Strands (ADK request) 185/200 vs ADK 186/200: p = 1
+- e4b-retry-difftool: Strands (own request) 185/200 vs ADK 186/200: p = 1
 
-The 10 Strands failures counted as "other": 7 are `two-cities` replies that give Chicago's 17:xx as "1:xx PM", a wrong 12-hour conversion (4 with no retry, 2 with the retry, 1 with the retry and the difference tool); 3 are `follow-up` runs with no retry whose first turn came back empty (the summary sorts a run by its last turn).
+#### What the runs show
 
-- 🟢 With the retry and the difference tool, both SDKs answer right 199 times in 200.
-- ⚠️ With no retry, Strands came back empty after tool calls 12 times against ADK's 6, at p = 0.086 on the pass counts: a hint, not an established gap.
-- ❌ The 12-hour conversion error appeared only in the Strands runs, in all three settings.
+- 🟢 Sending the same request, Strands and ADK agree within noise at every setting on both models: the closest pair is E2B with retry, 198 against 199 of 200 (p = 1), and the widest is plain E4B, 150 against 162 (p = 0.18).
+- 🟢 With the retry and the difference tool, E2B answers right 197 to 199 times in 200 on every variant.
+- ⚠️ The request shape changes what E4B does with the weather question. Pooled over its three settings, E4B called `get_weather` in 45 of 60 runs with Strands' own request, against 24 of 60 with ADK's request sent by Strands (p = 0.0002) and 30 of 60 from ADK itself (p = 0.008). `make weather` reproduces these. Which of the four request differences drives it was not tested.
+- ⚠️ With no retry on E2B, empty replies after tool calls were 12 with Strands' own request, 8 with ADK's request sent by Strands, and 6 from ADK; the pass counts are 180, 192 and 190 of 200.
+- ❌ The time checks fail on real misreadings, in every variant: E2B giving Chicago's 17:xx as "1:xx PM" (7 runs, own request), or NYC's 19:29 as "11:29 PM" (ADK request). E4B's "other" failures are mostly `follow-up` runs whose first turn came back empty with no retry; the summary sorts a run by its last turn.
 
-Scope: one GPU, one model (E2B), one server build, default sampling (Gemma 4's generation_config). E4B was not run on this rig. Versions are in `results/host.txt`; per-run records in `results/*.jsonl`.
+Scope: one 4 GB GPU, one llama-server build, Gemma 4 E2B and E4B QAT Q4_0 with QAT drafters, default sampling. The ADK results were run earlier on the same day with the same server settings. Versions are in `results/host.txt`; per-run records in `results/*.jsonl`; captured request bodies in `logs/cap-adk.jsonl` and `logs/cap-strands.jsonl`.
 
 ## Install note
 
-`strands-agents` 1.69.0 requires `watchdog<7`; this machine runs `watchdog` 7.1.1 and the agent and eval run with it. The ADK rig needs its `otel_compat.py` shim with `opentelemetry-api` 1.46, which the Strands install brings in.
+`strands-agents` 1.69.0 requires `watchdog<7`; this machine runs `watchdog` 7.1.1 and the agent and eval run with it. The Strands install brings in `opentelemetry-api` 1.46, which renamed keywords ADK 2.16.0 passes; the ADK rig carries an `otel_compat.py` shim for it.
