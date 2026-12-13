@@ -1,0 +1,5 @@
+# computed from results/*.jsonl
+e2b: empty reply after tool calls in 12 of 200 runs
+e4b: empty reply after tool calls in 31 of 200 runs
+E4B weather runs, three settings: get_weather called in 45 of 60; answered without it in 15 of 60
+e4b-retry difference case: 17 stated in 12 of 20 runs
