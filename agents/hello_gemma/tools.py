@@ -1,5 +1,5 @@
-"""The ADK 2.x hello world's tools (github.com/xbill9/adk-hello-world), unchanged, plus get_time_difference
-from adk-hello-world-gemma4-local. Plain functions: agent.py wraps them with strands.tool."""
+"""The agent's tools: current time and weather for a city, and the hour difference between two cities.
+Plain functions: agent.py wraps them with strands.tool."""
 
 import datetime
 from typing import Any
