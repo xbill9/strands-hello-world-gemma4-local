@@ -1,0 +1,9 @@
+== results/e4b.jsonl: an empty reply after correct tool calls (no retry)
+{"case": "city", "calls": [["get_current_time", "Asia/Tokyo", {"city": "Tokyo"}]], "tool_times": ["09:54"], "final": [""], "final_events": [{"stop_reason": "end_turn", "parts": []}]}
+== results/e2b.jsonl: Chicago's time misread (two-cities)
+{"tool_times": ["23:12", "17:12"], "final": ["London is at 11:12:21 PM (GMT+0000) and Chicago is at 1:12:21 PM (CST-0600)."]}
+{"tool_times": ["23:12", "17:12"], "final": ["The current time in London is 11:12:47 PM GMT, and the current time in Chicago is 1:12:47 PM CST."]}
+== E4B weather case answered without get_weather (all three settings)
+results/e4b.jsonl "I'm sorry, but I don't have access to live weather data."
+results/e4b-retry.jsonl "I can check the weather for you, but please be aware that my weather tool does not have access to live data. I can tell you if I have any information about the weather in Paris, but it will not be real-time. Would you like me to check?"
+results/e4b-retry-difftool.jsonl "I am sorry, but I do not have access to live weather data. I can only provide information about the current time in different cities."
