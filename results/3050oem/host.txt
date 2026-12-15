@@ -1,0 +1,8 @@
+Python 3.14.11
+openai 3.69.1
+opentelemetry-api 1.46.1
+opentelemetry-sdk 1.46.1
+strands-agents 1.69.0
+llama-server 7182ef71e same serve.sh as the 1650 Ti runs (CTX 32768, -ngl 99, draft-mtp n-max 1 for E2B, 2 for E4B)
+NVIDIA GeForce RTX 3050 OEM, 8192 MiB, 615.78.08
+host: gpu, Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz
