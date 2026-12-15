@@ -1,0 +1,2 @@
+A Strands Agents hello world on Gemma 4, served by llama.cpp from a 4 GB GTX 1650 Ti laptop GPU, with no cloud account and no API key: a weather-and-time agent with three tools, scored by code over 200 runs per setting.
+E2B answers right 199 times in 200 once it gets a retry for empty turns and a tool that computes the hours between two cities, at 0.91 s per question at the median. The larger E4B scores 185 of 200 with the same two additions.

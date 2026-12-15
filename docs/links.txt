@@ -3,3 +3,6 @@ devto-aws = https://dev.to/aws-builders/a-strands-agents-hello-world-on-gemma-4-
 devto-gde = https://dev.to/gde/a-strands-agents-hello-world-on-gemma-4-from-a-4-gb-laptop-gpu-47a0
 medium = SKIP
 builder = https://builder.aws.com/content/3NUFwFMxIlOv6swSbQhVrBHjKza/a-strands-agents-hello-world-on-gemma-4-from-a-4-gb-laptop-gpu
+substack = https://xbill9.substack.com/p/a-strands-agents-hello-world-on-gemma
+linkedin-article = https://www.linkedin.com/pulse/strands-agents-hello-world-gemma-4-from-gb-laptop-gpu-william-mclean-36rqc/
+linkedin = https://www.linkedin.com/feed/update/urn:li:activity:7538398937955708929/

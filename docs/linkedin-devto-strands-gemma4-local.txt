@@ -1,0 +1,16 @@
+A Strands Agents Hello World on Gemma 4, From a 4 GB Laptop GPU
+
+A weather-and-time agent on Strands Agents 1.69.0, against Gemma 4 E2B and E4B served by llama.cpp on a 4 GB GTX 1650 Ti, scored by code over 200 runs per setting. E2B answers right 199 times in 200 with a retry for empty turns and a tool for time differences.
+
+What is in it:
+
+- 🟢 E2B answers right 199 times in 200 with a retry for empty turns and a get_time_difference tool; E4B 185.
+- 🟢 The retry removed every empty reply from E2B and all but 2 to 4 from E4B.
+- ❌ Without the tool, E4B stated the right hour difference in 12 of 20 runs with the retry.
+- 🟢 With the tool, every stated difference was right.
+
+dev.to (Google Developer Experts): https://dev.to/gde/a-strands-agents-hello-world-on-gemma-4-from-a-4-gb-laptop-gpu-47a0
+dev.to (AWS Community Builders): https://dev.to/aws-builders/a-strands-agents-hello-world-on-gemma-4-from-a-4-gb-laptop-gpu-31d5
+AWS Builder Center: https://builder.aws.com/content/3NUFwFMxIlOv6swSbQhVrBHjKza/a-strands-agents-hello-world-on-gemma-4-from-a-4-gb-laptop-gpu
+Substack: https://xbill9.substack.com/p/a-strands-agents-hello-world-on-gemma
+GitHub: https://github.com/xbill9/strands-hello-world-gemma4-local
