@@ -1,4 +1,5 @@
+repo = https://github.com/xbill9/strands-hello-world-gemma4-local
 devto-aws = https://dev.to/aws-builders/a-strands-agents-hello-world-on-gemma-4-from-a-4-gb-laptop-gpu-31d5
-devto-id = 5256063
 devto-gde = https://dev.to/gde/a-strands-agents-hello-world-on-gemma-4-from-a-4-gb-laptop-gpu-47a0
-devto-gde-id = 5266553
+medium = SKIP
+builder = https://builder.aws.com/content/3NUFwFMxIlOv6swSbQhVrBHjKza/a-strands-agents-hello-world-on-gemma-4-from-a-4-gb-laptop-gpu

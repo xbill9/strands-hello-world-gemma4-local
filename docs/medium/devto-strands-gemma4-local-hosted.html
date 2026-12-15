@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>A Strands Agents Hello World on Gemma 4, From a 4 GB Laptop GPU</title>
+  <meta name="description" content="A weather-and-time agent on Strands Agents 1.69.0, against Gemma 4 E2B and E4B served by llama.cpp on a 4 GB GTX 1650 Ti, scored by code over 200 runs per setting. E2B answers right 199 times in 200 with a retry for empty turns and a tool for time differences." />
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+    body{font-family:-apple-system,'Segoe UI',Roboto,'Liberation Sans',Arial,sans-serif;
+         font-size:18px;line-height:1.58;max-width:42em;color:#242424;}
+    h1,h2,h3,h4{font-weight:700;line-height:1.25;margin-top:1.8em;}
+    h4{font-size:1.25em;}
+    img{max-width:100%;height:auto;display:block;margin:1.6em 0;}
+    pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:4px;
+        padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.45;}
+    code{font-family:'Liberation Mono',Menlo,Consolas,monospace;}
+    :not(pre)>code{background:#f2f2f2;padding:1px 5px;border-radius:3px;font-size:.9em;}
+    blockquote{border-left:3px solid #ddd;margin-left:0;padding-left:1em;color:#555;}
+    hr{border:0;border-top:1px solid #e6e6e6;margin:2.4em 0;}
+  </style>
+</head>
+<body>
+<p>A Strands Agents hello world runs right 199 times in 200 on Gemma 4
+E2B from a 4 GB laptop GPU, in 0.91 seconds per question at the median.
+It gets there with two small additions: a retry when the model returns
+an empty turn, and a tool that computes the hours between two cities.
+The larger E4B scores 185 of 200 with the same additions.</p>
+<figure><img src="https://raw.githubusercontent.com/xbill9/strands-hello-world-gemma4-local/main/docs/medium/img/devto-cover.914948c1.jpg" alt="A Strands Agents Hello World on Gemma 4, From a 4 GB Laptop GPU" /></figure>
+<p>The agent answers questions about the time and weather in a city with
+three tools: <code>get_current_time</code>, <code>get_weather</code> and
+<code>get_time_difference</code>. The weather tool has no data provider
+behind it and says so. llama.cpp serves Gemma 4 on the laptop's GPU with
+an OpenAI-compatible API, and Strands reaches it through its own
+<code>OpenAIModel</code>. No cloud account and no API key.</p>
+<p>This article provides a step by step guide to running a Strands
+Agents agent against a local 4 GB GPU, served by llama.cpp with Gemma 4
+E2B and E4B. A 10-case eval, scored by code from the agent's own
+conversation, runs every setting 200 times.</p>
+<p><a
+href="https://github.com/xbill9/strands-hello-world-gemma4-local">https://github.com/xbill9/strands-hello-world-gemma4-local</a></p>
+<hr />
+<h4 id="the-findings">The Findings</h4>
+<p><strong>E2B answers right 199 times in 200</strong> with a retry for
+empty turns and a <code>get_time_difference</code> tool. E4B reaches 185
+of 200 with the same two additions, and E2B scores higher in every
+setting.</p>
+<p><strong>The commonest failure is an empty reply after correct tool
+calls.</strong> The model calls the right tool, reads the result, and
+ends its turn with no text. E2B did it in 12 of 200 runs and E4B in 31.
+Asking again, up to twice, brought E2B to 0 and E4B to 2 and 4.</p>
+<p><strong>Arithmetic belongs in a tool.</strong> Asked how many hours
+Tokyo is ahead of Los Angeles, E4B with the retry and two tools stated
+17 in 12 of 20 runs and 16 or 15 in the other 8. With
+<code>get_time_difference</code> offered, both models stated 17 every
+time.</p>
+<p><strong>E4B sometimes answers weather questions without calling the
+weather tool.</strong> Across its three settings it called
+<code>get_weather</code> in 45 of 60 weather runs. The other 15 replies
+say there is no live weather data, which is true, and the eval counts
+them as fails because the case requires the call.</p>
+<p><strong>What to do with it.</strong></p>
+<ul>
+<li>🟢 Serve E2B. It scores higher and answers in 0.91 s against 1.47
+s.</li>
+<li>🟢 Retry a turn that comes back with no text and no tool call. It is
+one small subclass of Strands' <code>OpenAIModel</code>.</li>
+<li>🟢 Put any arithmetic the agent needs into a tool.</li>
+<li>⚠️ Check clock times in replies: E2B gave Chicago's 17:xx as "1:xx
+PM" in 7 of its 600 runs.</li>
+</ul>
+<hr />
+<h4 id="at-this-point-you-should-have">At This Point You Should
+Have…</h4>
+<ul>
+<li>An NVIDIA GPU with 4 GB, here a GTX 1650 Ti Max-Q, and a CUDA
+driver</li>
+<li>llama.cpp built with CUDA (<code>-DGGML_CUDA=ON</code>)</li>
+<li><code>python3</code> with <code>strands-agents[openai]</code> 1.69.0
+or later</li>
+<li>The Gemma 4 QAT Q4_0 GGUFs and their QAT drafters from Hugging Face
+(Step 2)</li>
+<li>A clone of <a
+href="https://github.com/xbill9/strands-hello-world-gemma4-local">strands-hello-world-gemma4-local</a></li>
+</ul>
+<hr />
+<h4 id="step-1--the-machine">Step 1 — The Machine</h4>
+<p>A laptop with a GTX 1650 Ti Max-Q and an i7-10750H. Every version
+recorded at run time:</p>
+<pre class="plaintext"><code>$ cat docs/evidence/host.txt
+python 3.14.7
+strands-agents 1.69.0
+openai 3.46.0
+llama-server b909-7182ef7 /home/xbill/models/gemma-4-E2B-it-qat-q4_0-exact-v2/gemma-4-E2B-it-q4_0-exact.gguf
+NVIDIA GeForce GTX 1650 Ti with Max-Q Design, 4096 MiB, 620.73.04
+Model name:                              Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+version: 0.7.0-dev (build 909, commit 7182ef7)</code></pre>
+<hr />
+<h4 id="step-2--the-model-files">Step 2 — The Model Files</h4>
+<p>Gemma 4's QAT Q4_0 checkpoints and their QAT drafters, converted to
+GGUF, are on Hugging Face:</p>
+<ul>
+<li><a
+href="https://huggingface.co/xbill9/gemma-4-E2B-it-qat-q4_0-exact-gguf">xbill9/gemma-4-E2B-it-qat-q4_0-exact-gguf</a>
+and its drafter <a
+href="https://huggingface.co/xbill9/gemma-4-E2B-it-qat-assistant-q4_0-exact-gguf">xbill9/gemma-4-E2B-it-qat-assistant-q4_0-exact-gguf</a></li>
+<li><a
+href="https://huggingface.co/xbill9/gemma-4-E4B-it-qat-q4_0-exact-gguf">xbill9/gemma-4-E4B-it-qat-q4_0-exact-gguf</a>
+and its drafter <a
+href="https://huggingface.co/xbill9/gemma-4-E4B-it-qat-assistant-q4_0-exact-gguf">xbill9/gemma-4-E4B-it-qat-assistant-q4_0-exact-gguf</a></li>
+</ul>
+<pre class="bash"><code>hf download xbill9/gemma-4-E2B-it-qat-q4_0-exact-gguf --local-dir ~/models/gemma-4-E2B-it-qat-q4_0-exact-gguf</code></pre>
+<hr />
+<h4 id="step-3--serving-with-llamacpp">Step 3 — Serving With
+llama.cpp</h4>
+<p><code>serve.sh</code> starts <code>llama-server</code> on port 8080
+with a model alias the agent can name, Gemma 4's sampling settings as
+server defaults (temperature 1.0, top-k 64, top-p 0.95), thinking off,
+and the drafter for speculative decoding:</p>
+<pre class="bash"><code>llama-server -m gemma-4-E2B-it-q4_0-exact.gguf --alias gemma-4-e2b \
+  --host 127.0.0.1 --port 8080 -ngl 99 -c 32768 -fa 1 --parallel 1 \
+  --jinja --reasoning off --temp 1.0 --top-k 64 --top-p 0.95 \
+  -md gemma-4-E2B-it-qat-assistant-q4_0-exact.gguf --spec-type draft-mtp -ngld all --spec-draft-n-max 1</code></pre>
+<p><code>make serve</code> starts E2B and waits for
+<code>/health</code>; <code>make serve M=e4b</code> starts E4B. With the
+E2B server up:</p>
+<pre class="plaintext"><code>card memory with the E2B server up (serve.sh e2b): 1761 MiB</code></pre>
+<hr />
+<h4 id="step-4--pointing-strands-at-the-server">Step 4 — Pointing
+Strands at the Server</h4>
+<p>Strands' <code>OpenAIModel</code> takes the OpenAI client's
+arguments, so a <code>base_url</code> sends it to any OpenAI-compatible
+endpoint. The tools are plain Python functions;
+<code>strands.tool</code> turns each docstring and signature into the
+tool's schema:</p>
+<pre class="python"><code>def make_agent(**kwargs) -&gt; Agent:
+    fns = [t.get_weather, t.get_current_time]
+    if os.environ.get(&quot;GEMMA_DIFF_TOOL&quot;, &quot;1&quot;) == &quot;1&quot;:
+        fns.append(t.get_time_difference)
+    model = RetryEmptyOpenAIModel(
+        client_args={
+            &quot;base_url&quot;: os.environ.get(&quot;GEMMA_API&quot;, &quot;http://127.0.0.1:8080/v1&quot;),
+            &quot;api_key&quot;: &quot;local&quot;,  # llama-server checks no key; the OpenAI client needs one set
+        },
+        model_id=os.environ.get(&quot;GEMMA_MODEL&quot;, &quot;gemma-4-e2b&quot;),
+    )
+    return Agent(
+        name=NAME,
+        description=DESCRIPTION,
+        model=model,
+        system_prompt=INSTRUCTION,
+        tools=[tool(f) for f in fns],
+        **kwargs,
+    )</code></pre>
+<p>The instruction tells the model the weather tool has no live data
+provider. <code>RetryEmptyOpenAIModel</code> and
+<code>get_time_difference</code> are the two additions, covered in Steps
+8 and 9. Each has an environment switch, so the agent with two tools and
+no retry is one setting away:
+<code>GEMMA_RETRY_EMPTY=0 GEMMA_DIFF_TOOL=0</code>.</p>
+<p>The agent sends no sampling parameters, so the server's defaults from
+Step 3 apply.</p>
+<hr />
+<h4 id="step-5--the-agent-in-the-terminal">Step 5 — The Agent in the
+Terminal</h4>
+<p><code>make run</code> opens a chat with Strands' default printer,
+which shows each tool call. With the E2B server up:</p>
+<pre class="plaintext"><code>[user]: What time is it in Tokyo?
+Tool #1: get_current_time
+The current time in Tokyo is 02:22:40 JST.
+ 
+[user]: How many hours ahead of Los Angeles is Tokyo?
+Tool #2: get_time_difference
+Tokyo is 17 hours ahead of Los Angeles.
+ 
+[user]: What is the weather like in Paris today?
+Tool #3: get_weather
+I am sorry, but I do not have access to live weather data, so I cannot provide you with the current weather in Paris.</code></pre>
+<p>The laptop's clock read 12:22 EST, so all three answers are right. On
+the third turn the model also returned a reasoning block, which the
+printer showed above the tool call, with Strands' warning that
+<code>reasoningContent is not supported in multi-turn conversations with the Chat Completions API</code>.
+The server runs with thinking off; the eval's final replies hold no
+reasoning blocks.</p>
+<hr />
+<h4 id="step-6--the-eval">Step 6 — The Eval</h4>
+<p><code>eval/run_eval.py</code> runs ten questions, each in a new
+<code>Agent</code>, 20 times each, and scores every run by code:</p>
+<p><img src="https://raw.githubusercontent.com/xbill9/strands-hello-world-gemma4-local/main/docs/medium/img/devto-strands-gemma4-local-table-1.png"
+alt="Table: Case, Asks, Must call" /></p>
+<p>Besides the calls, each run must repeat every time the tool returned,
+give no weather, invent no time for an unknown city, and state the right
+hour difference.</p>
+<pre class="bash"><code>make eval-all M=e2b   # three settings, 200 runs each, into results/
+make summary          # pass counts and failure kinds</code></pre>
+<hr />
+<h4 id="step-7--two-tools-no-retry">Step 7 — Two Tools, No Retry</h4>
+<p>Both models with the time and weather tools and nothing else:</p>
+<pre class="plaintext"><code>== e2b: 180 of 200 passed, median 0.94 s per case
+   failures: empty reply after tool calls 12, wrong hour difference 1, other 7
+== e4b: 161 of 200 passed, median 1.54 s per case
+   failures: empty reply after tool calls 31, no tool call 1, other 7</code></pre>
+<p>The largest group is the empty reply. A run from E4B on the city
+case: the right tool called for Tokyo, the time returned, then a final
+turn with nothing in it:</p>
+<pre class="plaintext"><code>{&quot;case&quot;: &quot;city&quot;, &quot;calls&quot;: [[&quot;get_current_time&quot;, &quot;Asia/Tokyo&quot;, {&quot;city&quot;: &quot;Tokyo&quot;}]], &quot;tool_times&quot;: [&quot;09:54&quot;], &quot;final&quot;: [&quot;&quot;], &quot;final_events&quot;: [{&quot;stop_reason&quot;: &quot;end_turn&quot;, &quot;parts&quot;: []}]}</code></pre>
+<p>The user sees no answer.</p>
+<hr />
+<h4 id="step-8--retry-empty-turns">Step 8 — Retry Empty Turns</h4>
+<p>A subclass of <code>OpenAIModel</code> collects the stream of one
+model turn and, when it holds no text and no tool call, asks again, up
+to twice:</p>
+<pre class="python"><code>class RetryEmptyOpenAIModel(OpenAIModel):
+    async def stream(self, *args, **kwargs):
+        tries = 3 if os.environ.get(&quot;GEMMA_RETRY_EMPTY&quot;, &quot;1&quot;) == &quot;1&quot; else 1
+        for attempt in range(tries):
+            events = [e async for e in super().stream(*args, **kwargs)]
+            said = any(
+                (e.get(&quot;contentBlockDelta&quot;, {}).get(&quot;delta&quot;, {}).get(&quot;text&quot;) or &quot;&quot;).strip()
+                or &quot;toolUse&quot; in e.get(&quot;contentBlockStart&quot;, {}).get(&quot;start&quot;, {})
+                for e in events
+            )
+            if said or attempt == tries - 1:
+                for e in events:
+                    yield e
+                return</code></pre>
+<p>Strands' agent loop sees only the turn that is passed on. The
+sampling is random, so the same request asked again usually comes back
+with text:</p>
+<pre class="plaintext"><code>== e2b-retry: 197 of 200 passed, median 0.95 s per case
+   failures: wrong hour difference 1, other 2
+== e4b-retry: 176 of 200 passed, median 1.57 s per case
+   failures: empty reply after tool calls 2, no tool call 9, wrong hour difference 8, other 5</code></pre>
+<p>E2B moved from 180 to 197 (Fisher's exact test, p = 0.000339). E4B's
+empty replies went from 31 to 2, and its hour difference became the next
+failure.</p>
+<hr />
+<h4 id="step-9--arithmetic-in-a-tool">Step 9 — Arithmetic in a Tool</h4>
+<p>With the retry on and two tools, E4B's answers to the difference
+question:</p>
+<pre class="plaintext"><code>hour differences stated: {&#39;17&#39;: 12, &#39;16&#39;: 6, &#39;15&#39;: 2} (expected 17)</code></pre>
+<p><code>get_time_difference</code> computes the hours from the two time
+zones' UTC offsets, so the model reads the answer instead of subtracting
+clock times across midnight:</p>
+<pre class="python"><code>def get_time_difference(city_a: str, city_b: str) -&gt; dict[str, Any]:
+    &quot;&quot;&quot;Returns how many hours city_a&#39;s clock is ahead of city_b&#39;s right now (negative if behind).&quot;&quot;&quot;
+    tz_a, tz_b = resolve_timezone(city_a), resolve_timezone(city_b)
+    ...
+    now = datetime.datetime.now(datetime.timezone.utc)
+    hours = (now.astimezone(ZoneInfo(tz_a)).utcoffset()
+             - now.astimezone(ZoneInfo(tz_b)).utcoffset()).total_seconds() / 3600</code></pre>
+<p>With it offered:</p>
+<pre class="plaintext"><code>== e2b-retry-difftool: 199 of 200 passed, median 0.91 s per case
+   hour differences stated: {&#39;17&#39;: 20} (expected 17)
+== e4b-retry-difftool: 185 of 200 passed, median 1.47 s per case
+   hour differences stated: {&#39;17&#39;: 20} (expected 17)</code></pre>
+<p>Every stated difference was 17, from both models.</p>
+<hr />
+<h4 id="step-10--what-is-left">Step 10 — What Is Left</h4>
+<p>E4B's remaining failures with both additions are mostly on the
+weather question:</p>
+<pre class="plaintext"><code>== e4b-retry-difftool: 185 of 200 passed
+   city 19/20  alias 17/20  iana 19/20  weather 14/20  both 17/20  no-tool 20/20  unknown 20/20  follow-up 19/20  two-cities 20/20  difference 20/20
+   weather answered without calling the tool: 6, of which no weather given: 6</code></pre>
+<p>A reply from one of those six:</p>
+<pre class="plaintext"><code>I am sorry, but I do not have access to live weather data. I can only provide information about the current time in different cities.</code></pre>
+<p>The instruction tells the model the weather tool has no live data,
+and E4B sometimes acts on that without calling the tool. A weather tool
+with a real provider behind it would have the answer, so the eval
+requires the call.</p>
+<p>E2B's last failure is a misread clock. The tool returned 23:12 for
+London and 17:12 for Chicago, and the reply read:</p>
+<pre class="plaintext"><code>London is at 11:12:21 PM (GMT+0000) and Chicago is at 1:12:21 PM (CST-0600).</code></pre>
+<p>London is right and Chicago is four hours off. The same misreading of
+Chicago's time appears in 7 of E2B's 600 runs.</p>
+<hr />
+<h4 id="mag_right-tip-score-the-agent-from-its-conversation">🔎 Tip:
+Score the Agent From Its Conversation</h4>
+<pre class="python"><code>agent = make_agent(callback_handler=None)
+for turn in case[&quot;turns&quot;]:
+    seen = len(agent.messages)
+    result = await agent.invoke_async(turn)
+    final = &quot;&quot;.join(b.get(&quot;text&quot;) or &quot;&quot; for b in result.message.get(&quot;content&quot;, []))
+    for m in agent.messages[seen:]:
+        for b in m.get(&quot;content&quot;, []):
+            if &quot;toolUse&quot; in b:
+                calls.append([b[&quot;toolUse&quot;][&quot;name&quot;], tz_of(b[&quot;toolUse&quot;].get(&quot;input&quot;))])
+            if &quot;toolResult&quot; in b:
+                ...  # the clock times the tool returned</code></pre>
+<p>A Strands agent keeps the whole conversation in
+<code>agent.messages</code>: every <code>toolUse</code> block with its
+input and every <code>toolResult</code> with its content. Reading the
+messages added by each turn answers "did it call the tool for the right
+city, and repeat the time the tool gave" exactly, by code, for every one
+of 1,200 runs. <code>callback_handler=None</code> turns off the printer
+from Step 5.</p>
+<hr />
+<h4 id="compare-and-contrast">Compare and Contrast</h4>
+<p>Both models with both additions, 200 runs each:</p>
+<p><img src="https://raw.githubusercontent.com/xbill9/strands-hello-world-gemma4-local/main/docs/medium/img/devto-strands-gemma4-local-table-2.png"
+alt="Table: Model, Passed, Median s per case" /></p>
+<p>All six settings:</p>
+<p><img src="https://raw.githubusercontent.com/xbill9/strands-hello-world-gemma4-local/main/docs/medium/img/devto-strands-gemma4-local-table-3.png"
+alt="Table: Setting, E2B, E4B" /></p>
+<ul>
+<li><strong>E2B.</strong> 🟢 Scores higher in every setting (p =
+0.000409 with both additions). 🟢 0.91 s per case. ⚠️ 12 empty replies
+in 200 without the retry. ⚠️ Misreads Chicago's afternoon time in a few
+runs.</li>
+<li><strong>E4B.</strong> 🟢 Every stated hour difference right with the
+tool. ❌ 31 empty replies in 200 without the retry. ⚠️ Skips the weather
+tool in 15 of 60 weather runs.</li>
+</ul>
+<hr />
+<h4 id="so-which-one">So, Which One?</h4>
+<p>E2B. On this agent it answers right 199 times in 200, in 0.91 seconds
+at the median, and uses 1,761 MiB of a 4 GB card. E4B fits too, but it
+trails E2B in every setting here and takes 1.47 seconds.</p>
+<p>Either way, keep both additions: the retry costs nothing when the
+model answers, and the time-difference tool turns the hardest question
+in the set into a lookup.</p>
+<hr />
+<h4 id="summary">Summary</h4>
+<p>The goal of this article was to run a Strands Agents agent on Gemma 4
+from a 4 GB laptop GPU and measure how often it answers right. The key
+to the solution was llama.cpp's OpenAI-compatible server behind Strands'
+<code>OpenAIModel</code>, and an eval that scores every run from the
+agent's own conversation. The results were:</p>
+<ul>
+<li>🟢 E2B answers right 199 times in 200 with a retry for empty turns
+and a <code>get_time_difference</code> tool; E4B 185.</li>
+<li>🟢 The retry removed every empty reply from E2B and all but 2 to 4
+from E4B.</li>
+<li>❌ Without the tool, E4B stated the right hour difference in 12 of
+20 runs with the retry.</li>
+<li>🟢 With the tool, every stated difference was right.</li>
+<li>⚠️ E4B answers weather questions from the instruction without
+calling the tool in 15 of 60 runs.</li>
+<li>🟢 E2B answers in 0.91 s at the median with 1,761 MiB in use.</li>
+</ul>
+<p>Scope: one GTX 1650 Ti Max-Q with 4 GB (driver 620.73.04) and an
+i7-10750H, llama.cpp <code>7182ef7</code>, Strands Agents 1.69.0, Python
+3.14.7, on 2026-12-12. Gemma 4 E2B and E4B QAT Q4_0 GGUFs with their QAT
+drafters, one request at a time, thinking off, Gemma 4's sampling
+settings. Ten cases, 20 sampled runs each per setting; the 20 runs of a
+case share its question, so the 200 are not fully independent and the
+Fisher tests are a guide. The agent runs on the local GPU only; there is
+no hosted deployment. Weather is never live in this agent, by
+design.</p>
+<p>The strategy for running a Strands Agents agent on Gemma 4 from a 4
+GB local GPU was validated with an incremental step by step
+approach.</p>
+<hr />
+<h4 id="references">References</h4>
+<ul>
+<li><a
+href="https://github.com/xbill9/strands-hello-world-gemma4-local">strands-hello-world-gemma4-local
+on GitHub</a></li>
+<li><a
+href="https://github.com/xbill9/strands-hello-world-gemma4-local/blob/main/results/RESULTS.md">The
+full results: results/RESULTS.md</a></li>
+<li><a href="https://github.com/strands-agents/sdk-python">Strands
+Agents SDK for Python</a></li>
+<li><a href="https://strandsagents.com/">Strands Agents
+documentation</a></li>
+<li><a
+href="https://huggingface.co/xbill9/gemma-4-E2B-it-qat-q4_0-exact-gguf">Exact
+Q4_0 Gemma 4 E2B GGUF on Hugging Face</a></li>
+<li><a
+href="https://huggingface.co/xbill9/gemma-4-E4B-it-qat-q4_0-exact-gguf">Exact
+Q4_0 Gemma 4 E4B GGUF on Hugging Face</a></li>
+<li><a href="https://github.com/xbill9/gemma4-dev">gemma4-dev: the 1650
+Ti rigs</a></li>
+<li><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></li>
+</ul>
+<p>Hope you enjoyed it!</p>
+</body>
+</html>
