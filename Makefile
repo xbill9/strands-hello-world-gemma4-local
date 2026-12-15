@@ -4,7 +4,7 @@ AGENTS := agents
 M ?= e2b
 EVAL = GEMMA_MODEL=gemma-4-$(M) python3 eval/run_eval.py
 
-.PHONY: help install serve stop run eval eval-all summary report lint format test
+.PHONY: help install serve stop run eval eval-all summary report compare lint format test
 
 help:
 	@echo "make install          pip install the requirements (system python3, no venv)"
@@ -15,6 +15,7 @@ help:
 	@echo "make eval-all [M=e4b] plain, + retry, + retry + get_time_difference into results/"
 	@echo "make summary          pass counts and failure kinds for every results/*.jsonl"
 	@echo "make report           write results/RESULTS.md"
+	@echo "make compare          write results/3050oem/COMPARE.md (1650 Ti vs RTX 3050)"
 	@echo "make lint | format | test"
 
 install:
@@ -46,6 +47,9 @@ summary:
 
 report:
 	cd eval && python3 report.py
+
+compare:
+	cd eval && python3 compare.py
 
 lint:
 	ruff check agents eval tests
