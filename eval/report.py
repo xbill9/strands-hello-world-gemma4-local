@@ -22,10 +22,14 @@ SETTINGS = [
         ("-retry-difftool", "+ retry + get_time_difference"),
     )
 ]
-R = {
-    k: [json.loads(line) for line in open(os.path.join(RES, k + ".jsonl"))]
-    for k, _, _ in SETTINGS
-}
+
+
+def load(path):
+    with open(path) as fh:
+        return [json.loads(line) for line in fh]
+
+
+R = {k: load(os.path.join(RES, k + ".jsonl")) for k, _, _ in SETTINGS}
 cases = list(dict.fromkeys(r["case"] for r in R["e2b"]))
 ok = {k: sum(r["pass"] for r in v) for k, v in R.items()}
 out = [
@@ -71,5 +75,6 @@ for a, b in [
 ]:
     p = fisher_exact([[ok[a], len(R[a]) - ok[a]], [ok[b], len(R[b]) - ok[b]]])[1]
     out.append(f"- {a} {ok[a]}/{len(R[a])} vs {b} {ok[b]}/{len(R[b])}: p = {p:.3g}")
-open(os.path.join(RES, "RESULTS.md"), "w").write("\n".join(out) + "\n")
+with open(os.path.join(RES, "RESULTS.md"), "w") as fh:
+    fh.write("\n".join(out) + "\n")
 print("\n".join(out))
