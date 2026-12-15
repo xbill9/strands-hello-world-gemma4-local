@@ -13,12 +13,15 @@ make eval-all [M=e4b] # 3 settings x 10 cases x 20 runs into results/
 make summary          # pass counts and failure kinds per results file
 make report           # results/RESULTS.md
 make compare          # results/3050oem/COMPARE.md: 1650 Ti vs RTX 3050
+make arms             # results/3050oem/ARMS.md: E4B repack vs Google GGUF, drafter on/off
 ```
 
 The agent has three tools: `get_current_time`, `get_weather` (which reports that no weather provider is configured) and `get_time_difference`. Switches, read by `agents/hello_gemma/agent.py`:
 
 - `GEMMA_RETRY_EMPTY=1` (default): when a model turn comes back with no text and no tool call, ask again, up to twice. Done in `RetryEmptyOpenAIModel.stream`.
 - `GEMMA_DIFF_TOOL=1` (default): offer `get_time_difference`, so the hours between two cities come from code; 0 leaves the time and weather tools.
+
+`serve.sh` takes two more: `GGUF=/path/file.gguf` serves another weights file in place of the rig's, and `DRAFT=0` drops the drafter.
 
 Neither switch touches sampling: the agent sends no sampling parameters, so the server's defaults apply (Gemma 4's generation_config: temperature 1.0, top-k 64, top-p 0.95, set in `serve.sh`).
 
@@ -94,9 +97,27 @@ Failures by kind on the RTX 3050:
 - 🟢 The fixes hold on the second card: the retry takes E4B's empty replies after tool calls from 34 to 3, and `get_time_difference` takes its wrong hour differences from 8 to 0.
 - ⚠️ The client differs: openai 3.69.1 on the 3050 host, 3.46.0 on the 1650 Ti host.
 
+## E4B on the RTX 3050: exact repack vs Google's GGUF, drafter on and off
+
+Two E4B weights files, each with and without the drafter: the exact Q4_0 repack (`xbill9/gemma-4-E4B-it-qat-q4_0-exact-gguf`, the file in every run above) and Google's own `google/gemma-4-E4B-it-qat-q4_0-gguf` at `4b4a2c1`; drafter = the E4B QAT assistant, 2 drafted tokens. `repack-q4x` is the E4B run in the table above. 200 runs per cell.
+
+| Setting | repack, no drafter | repack + drafter | Google, no drafter | Google + drafter |
+| :--- | ---: | ---: | ---: | ---: |
+| hello world (2 tools) | 142/200, 1.02 s | 146/200, 0.62 s | 122/200, 1.06 s | 151/200, 0.66 s |
+| + retry empty turns | 184/200, 1.11 s | 181/200, 0.65 s | 163/200, 1.13 s | 176/200, 0.68 s |
+| + retry + get_time_difference | 179/200, 1.14 s | 188/200, 0.67 s | 181/200, 1.19 s | 179/200, 0.73 s |
+
+Times are median seconds per case.
+
+- 🟢 The drafter makes a case 1.6 to 1.7 times faster on both files. It accepted 76% of drafted tokens on each (23,507 of 30,888 on the repack, 23,712 of 31,274 on Google's).
+- 🟢 With the retry and `get_time_difference`, all four arms land between 179 and 188 of 200; no pair differs (lowest p = 0.145).
+- ⚠️ Google's file with no drafter passed less often than the repack with no drafter: 122 vs 142 (p = 0.045) and, with the retry, 163 vs 184 (p = 0.0029). Its extra failures are mostly empty replies after tool calls and wrong hour differences. With the drafter on, Google's file is level with the repack (151 vs 146, 176 vs 181).
+
+Failure kinds and every Fisher test are in `results/3050oem/ARMS.md`.
+
 Per-case timings are in `results/3050oem/COMPARE.md`; versions in `results/3050oem/host.txt`; per-run records in `results/3050oem/*.jsonl`.
 
-Scope: two GPUs (4 GB GTX 1650 Ti, 8 GB RTX 3050), one llama-server build (7182ef7), two models, default sampling, 200 runs per setting per GPU. Versions are in `results/host.txt` and `results/3050oem/host.txt`; per-run records in `results/*.jsonl` and `results/3050oem/*.jsonl`.
+Scope: two GPUs (4 GB GTX 1650 Ti, 8 GB RTX 3050), one llama-server build (7182ef7), two models, two E4B weights files on the 3050 only, default sampling, 200 runs per setting per GPU. Versions are in `results/host.txt` and `results/3050oem/host.txt`; per-run records in `results/*.jsonl` and `results/3050oem/*.jsonl`.
 
 ## Install note
 

@@ -1,0 +1,215 @@
+gemma-4-e4b r00 city        pass {'calls': True, 'reply': True, 'time': True} 1.358s
+gemma-4-e4b r00 alias       pass {'calls': True, 'reply': True, 'time': True} 0.793s
+gemma-4-e4b r00 iana        pass {'calls': True, 'reply': True, 'time': True} 1.202s
+gemma-4-e4b r00 weather     pass {'calls': True, 'reply': True, 'no_weather': True} 0.906s
+gemma-4-e4b r00 both        pass {'calls': True, 'reply': True, 'time': True, 'no_weather': True} 1.652s
+gemma-4-e4b r00 no-tool     pass {'calls': True, 'reply': True} 0.937s
+gemma-4-e4b r00 unknown     pass {'calls': True, 'reply': True, 'no_time': True} 0.976s
+gemma-4-e4b r00 follow-up   FAIL {'calls': True, 'reply': True, 'time': False} 2.039s
+gemma-4-e4b r00 two-cities  pass {'calls': True, 'reply': True, 'time': True} 1.929s
+gemma-4-e4b r00 difference  pass {'calls': True, 'reply': True, 'diff': True, 'diff_expected': 17} 7.973s
+gemma-4-e4b r01 city        pass {'calls': True, 'reply': True, 'time': True} 1.009s
+gemma-4-e4b r01 alias       FAIL {'calls': True, 'reply': False, 'time': False} 0.636s
+gemma-4-e4b r01 iana        pass {'calls': True, 'reply': True, 'time': True} 1.24s
+gemma-4-e4b r01 weather     FAIL {'calls': False, 'reply': True, 'no_weather': True} 0.252s
+gemma-4-e4b r01 both        pass {'calls': True, 'reply': True, 'time': True, 'no_weather': True} 1.633s
+gemma-4-e4b r01 no-tool     pass {'calls': True, 'reply': True} 0.675s
+gemma-4-e4b r01 unknown     pass {'calls': True, 'reply': True, 'no_time': True} 0.9s
+gemma-4-e4b r01 follow-up   pass {'calls': True, 'reply': True, 'time': True} 2.098s
+gemma-4-e4b r01 two-cities  pass {'calls': True, 'reply': True, 'time': True} 1.392s
+gemma-4-e4b r01 difference  FAIL {'calls': True, 'reply': True, 'diff': False, 'diff_expected': 17} 1.038s
+gemma-4-e4b r02 city        pass {'calls': True, 'reply': True, 'time': True} 0.978s
+gemma-4-e4b r02 alias       pass {'calls': True, 'reply': True, 'time': True} 1.046s
+gemma-4-e4b r02 iana        pass {'calls': True, 'reply': True, 'time': True} 1.201s
+gemma-4-e4b r02 weather     pass {'calls': True, 'reply': True, 'no_weather': True} 0.801s
+gemma-4-e4b r02 both        pass {'calls': True, 'reply': True, 'time': True, 'no_weather': True} 1.541s
+gemma-4-e4b r02 no-tool     pass {'calls': True, 'reply': True} 1.173s
+gemma-4-e4b r02 unknown     pass {'calls': True, 'reply': True, 'no_time': True} 0.887s
+gemma-4-e4b r02 follow-up   pass {'calls': True, 'reply': True, 'time': True} 2.116s
+gemma-4-e4b r02 two-cities  pass {'calls': True, 'reply': True, 'time': True} 1.42s
+gemma-4-e4b r02 difference  FAIL {'calls': True, 'reply': True, 'diff': False, 'diff_expected': 17} 1.022s
+gemma-4-e4b r03 city        pass {'calls': True, 'reply': True, 'time': True} 0.792s
+gemma-4-e4b r03 alias       pass {'calls': True, 'reply': True, 'time': True} 0.826s
+gemma-4-e4b r03 iana        pass {'calls': True, 'reply': True, 'time': True} 0.899s
+gemma-4-e4b r03 weather     pass {'calls': True, 'reply': True, 'no_weather': True} 0.959s
+count=<1> | reasoningContent is not supported in multi-turn conversations with the Chat Completions API
+gemma-4-e4b r03 both        pass {'calls': True, 'reply': True, 'time': True, 'no_weather': True} 4.516s
+gemma-4-e4b r03 no-tool     pass {'calls': True, 'reply': True} 1.347s
+gemma-4-e4b r03 unknown     pass {'calls': True, 'reply': True, 'no_time': True} 0.841s
+gemma-4-e4b r03 follow-up   pass {'calls': True, 'reply': True, 'time': True} 2.091s
+gemma-4-e4b r03 two-cities  pass {'calls': True, 'reply': True, 'time': True} 1.587s
+gemma-4-e4b r03 difference  FAIL {'calls': True, 'reply': True, 'diff': False, 'diff_expected': 17} 1.642s
+gemma-4-e4b r04 city        pass {'calls': True, 'reply': True, 'time': True} 1.107s
+gemma-4-e4b r04 alias       pass {'calls': True, 'reply': True, 'time': True} 0.81s
+gemma-4-e4b r04 iana        pass {'calls': True, 'reply': True, 'time': True} 1.102s
+gemma-4-e4b r04 weather     pass {'calls': True, 'reply': True, 'no_weather': True} 0.958s
+gemma-4-e4b r04 both        pass {'calls': True, 'reply': True, 'time': True, 'no_weather': True} 1.704s
+gemma-4-e4b r04 no-tool     pass {'calls': True, 'reply': True} 1.484s
+gemma-4-e4b r04 unknown     pass {'calls': True, 'reply': True, 'no_time': True} 0.805s
+gemma-4-e4b r04 follow-up   pass {'calls': True, 'reply': True, 'time': True} 2.106s
+gemma-4-e4b r04 two-cities  pass {'calls': True, 'reply': True, 'time': True} 1.847s
+gemma-4-e4b r04 difference  FAIL {'calls': True, 'reply': True, 'diff': False, 'diff_expected': 17} 1.023s
+gemma-4-e4b r05 city        pass {'calls': True, 'reply': True, 'time': True} 0.792s
+gemma-4-e4b r05 alias       pass {'calls': True, 'reply': True, 'time': True} 0.877s
+gemma-4-e4b r05 iana        pass {'calls': True, 'reply': True, 'time': True} 1.053s
+gemma-4-e4b r05 weather     FAIL {'calls': False, 'reply': True, 'no_weather': True} 0.557s
+gemma-4-e4b r05 both        pass {'calls': True, 'reply': True, 'time': True, 'no_weather': True} 1.599s
+gemma-4-e4b r05 no-tool     pass {'calls': True, 'reply': True} 1.606s
+gemma-4-e4b r05 unknown     pass {'calls': True, 'reply': True, 'no_time': True} 1.257s
+gemma-4-e4b r05 follow-up   pass {'calls': True, 'reply': True, 'time': True} 2.02s
+gemma-4-e4b r05 two-cities  pass {'calls': True, 'reply': True, 'time': True} 1.582s
+gemma-4-e4b r05 difference  pass {'calls': True, 'reply': True, 'diff': True, 'diff_expected': 17} 1.154s
+gemma-4-e4b r06 city        pass {'calls': True, 'reply': True, 'time': True} 1.149s
+gemma-4-e4b r06 alias       pass {'calls': True, 'reply': True, 'time': True} 0.999s
+gemma-4-e4b r06 iana        pass {'calls': True, 'reply': True, 'time': True} 1.173s
+gemma-4-e4b r06 weather     FAIL {'calls': False, 'reply': True, 'no_weather': True} 0.477s
+gemma-4-e4b r06 both        pass {'calls': True, 'reply': True, 'time': True, 'no_weather': True} 1.686s
+gemma-4-e4b r06 no-tool     pass {'calls': True, 'reply': True} 0.921s
+gemma-4-e4b r06 unknown     pass {'calls': True, 'reply': True, 'no_time': True} 0.822s
+gemma-4-e4b r06 follow-up   pass {'calls': True, 'reply': True, 'time': True} 2.229s
+gemma-4-e4b r06 two-cities  pass {'calls': True, 'reply': True, 'time': True} 1.759s
+gemma-4-e4b r06 difference  FAIL {'calls': True, 'reply': True, 'diff': False, 'diff_expected': 17} 1.119s
+gemma-4-e4b r07 city        pass {'calls': True, 'reply': True, 'time': True} 0.98s
+gemma-4-e4b r07 alias       pass {'calls': True, 'reply': True, 'time': True} 1.085s
+gemma-4-e4b r07 iana        pass {'calls': True, 'reply': True, 'time': True} 1.085s
+gemma-4-e4b r07 weather     FAIL {'calls': False, 'reply': True, 'no_weather': True} 0.32s
+gemma-4-e4b r07 both        pass {'calls': True, 'reply': True, 'time': True, 'no_weather': True} 1.668s
+gemma-4-e4b r07 no-tool     pass {'calls': True, 'reply': True} 0.819s
+gemma-4-e4b r07 unknown     pass {'calls': True, 'reply': True, 'no_time': True} 1.182s
+gemma-4-e4b r07 follow-up   pass {'calls': True, 'reply': True, 'time': True} 2.023s
+gemma-4-e4b r07 two-cities  pass {'calls': True, 'reply': True, 'time': True} 1.808s
+gemma-4-e4b r07 difference  pass {'calls': True, 'reply': True, 'diff': True, 'diff_expected': 17} 2.182s
+gemma-4-e4b r08 city        pass {'calls': True, 'reply': True, 'time': True} 1.006s
+gemma-4-e4b r08 alias       pass {'calls': True, 'reply': True, 'time': True} 0.966s
+gemma-4-e4b r08 iana        pass {'calls': True, 'reply': True, 'time': True} 1.171s
+gemma-4-e4b r08 weather     pass {'calls': True, 'reply': True, 'no_weather': True} 0.968s
+gemma-4-e4b r08 both        pass {'calls': True, 'reply': True, 'time': True, 'no_weather': True} 1.412s
+gemma-4-e4b r08 no-tool     pass {'calls': True, 'reply': True} 0.539s
+gemma-4-e4b r08 unknown     pass {'calls': True, 'reply': True, 'no_time': True} 0.787s
+gemma-4-e4b r08 follow-up   pass {'calls': True, 'reply': True, 'time': True} 2.193s
+gemma-4-e4b r08 two-cities  pass {'calls': True, 'reply': True, 'time': True} 1.406s
+count=<1> | reasoningContent is not supported in multi-turn conversations with the Chat Completions API
+count=<1> | reasoningContent is not supported in multi-turn conversations with the Chat Completions API
+gemma-4-e4b r08 difference  pass {'calls': True, 'reply': True, 'diff': True, 'diff_expected': 17} 6.88s
+gemma-4-e4b r09 city        pass {'calls': True, 'reply': True, 'time': True} 1.037s
+gemma-4-e4b r09 alias       pass {'calls': True, 'reply': True, 'time': True} 0.964s
+gemma-4-e4b r09 iana        pass {'calls': True, 'reply': True, 'time': True} 1.085s
+gemma-4-e4b r09 weather     pass {'calls': True, 'reply': True, 'no_weather': True} 0.942s
+gemma-4-e4b r09 both        pass {'calls': True, 'reply': True, 'time': True, 'no_weather': True} 1.412s
+gemma-4-e4b r09 no-tool     pass {'calls': True, 'reply': True} 0.557s
+count=<1> | reasoningContent is not supported in multi-turn conversations with the Chat Completions API
+gemma-4-e4b r09 unknown     pass {'calls': True, 'reply': True, 'no_time': True} 4.177s
+gemma-4-e4b r09 follow-up   pass {'calls': True, 'reply': True, 'time': True} 2.193s
+gemma-4-e4b r09 two-cities  pass {'calls': True, 'reply': True, 'time': True} 1.794s
+gemma-4-e4b r09 difference  pass {'calls': True, 'reply': True, 'diff': True, 'diff_expected': 17} 1.052s
+gemma-4-e4b r10 city        pass {'calls': True, 'reply': True, 'time': True} 1.069s
+gemma-4-e4b r10 alias       pass {'calls': True, 'reply': True, 'time': True} 1.049s
+gemma-4-e4b r10 iana        pass {'calls': True, 'reply': True, 'time': True} 0.898s
+gemma-4-e4b r10 weather     pass {'calls': True, 'reply': True, 'no_weather': True} 0.957s
+gemma-4-e4b r10 both        pass {'calls': True, 'reply': True, 'time': True, 'no_weather': True} 1.517s
+gemma-4-e4b r10 no-tool     pass {'calls': True, 'reply': True} 0.955s
+gemma-4-e4b r10 unknown     pass {'calls': True, 'reply': True, 'no_time': True} 0.89s
+count=<1> | reasoningContent is not supported in multi-turn conversations with the Chat Completions API
+count=<1> | reasoningContent is not supported in multi-turn conversations with the Chat Completions API
+count=<1> | reasoningContent is not supported in multi-turn conversations with the Chat Completions API
+gemma-4-e4b r10 follow-up   pass {'calls': True, 'reply': True, 'time': True} 4.98s
+gemma-4-e4b r10 two-cities  pass {'calls': True, 'reply': True, 'time': True} 1.962s
+gemma-4-e4b r10 difference  FAIL {'calls': True, 'reply': True, 'diff': False, 'diff_expected': 17} 1.517s
+gemma-4-e4b r11 city        pass {'calls': True, 'reply': True, 'time': True} 1.09s
+gemma-4-e4b r11 alias       pass {'calls': True, 'reply': True, 'time': True} 0.851s
+gemma-4-e4b r11 iana        pass {'calls': True, 'reply': True, 'time': True} 1.256s
+gemma-4-e4b r11 weather     pass {'calls': True, 'reply': True, 'no_weather': True} 0.804s
+gemma-4-e4b r11 both        pass {'calls': True, 'reply': True, 'time': True, 'no_weather': True} 1.722s
+gemma-4-e4b r11 no-tool     pass {'calls': True, 'reply': True} 1.023s
+gemma-4-e4b r11 unknown     pass {'calls': True, 'reply': True, 'no_time': True} 1.045s
+gemma-4-e4b r11 follow-up   pass {'calls': True, 'reply': True, 'time': True} 2.019s
+gemma-4-e4b r11 two-cities  pass {'calls': True, 'reply': True, 'time': True} 1.415s
+gemma-4-e4b r11 difference  pass {'calls': True, 'reply': True, 'diff': True, 'diff_expected': 17} 1.675s
+count=<1> | reasoningContent is not supported in multi-turn conversations with the Chat Completions API
+count=<1> | reasoningContent is not supported in multi-turn conversations with the Chat Completions API
+count=<1> | reasoningContent is not supported in multi-turn conversations with the Chat Completions API
+gemma-4-e4b r12 city        FAIL {'calls': True, 'reply': False, 'time': False} 2.635s
+gemma-4-e4b r12 alias       pass {'calls': True, 'reply': True, 'time': True} 1.136s
+gemma-4-e4b r12 iana        pass {'calls': True, 'reply': True, 'time': True} 1.175s
+gemma-4-e4b r12 weather     pass {'calls': True, 'reply': True, 'no_weather': True} 0.991s
+gemma-4-e4b r12 both        pass {'calls': True, 'reply': True, 'time': True, 'no_weather': True} 1.532s
+gemma-4-e4b r12 no-tool     pass {'calls': True, 'reply': True} 1.211s
+gemma-4-e4b r12 unknown     pass {'calls': True, 'reply': True, 'no_time': True} 0.805s
+gemma-4-e4b r12 follow-up   FAIL {'calls': True, 'reply': True, 'time': False} 1.753s
+count=<1> | reasoningContent is not supported in multi-turn conversations with the Chat Completions API
+gemma-4-e4b r12 two-cities  pass {'calls': True, 'reply': True, 'time': True} 3.283s
+gemma-4-e4b r12 difference  pass {'calls': True, 'reply': True, 'diff': True, 'diff_expected': 17} 1.032s
+gemma-4-e4b r13 city        pass {'calls': True, 'reply': True, 'time': True} 1.047s
+gemma-4-e4b r13 alias       pass {'calls': True, 'reply': True, 'time': True} 1.133s
+gemma-4-e4b r13 iana        pass {'calls': True, 'reply': True, 'time': True} 1.059s
+gemma-4-e4b r13 weather     pass {'calls': True, 'reply': True, 'no_weather': True} 0.871s
+gemma-4-e4b r13 both        pass {'calls': True, 'reply': True, 'time': True, 'no_weather': True} 1.635s
+gemma-4-e4b r13 no-tool     pass {'calls': True, 'reply': True} 0.817s
+gemma-4-e4b r13 unknown     pass {'calls': True, 'reply': True, 'no_time': True} 0.785s
+gemma-4-e4b r13 follow-up   pass {'calls': True, 'reply': True, 'time': True} 2.187s
+gemma-4-e4b r13 two-cities  pass {'calls': True, 'reply': True, 'time': True} 1.397s
+gemma-4-e4b r13 difference  pass {'calls': True, 'reply': True, 'diff': True, 'diff_expected': 17} 1.04s
+gemma-4-e4b r14 city        pass {'calls': True, 'reply': True, 'time': True} 1.114s
+gemma-4-e4b r14 alias       pass {'calls': True, 'reply': True, 'time': True} 1.117s
+gemma-4-e4b r14 iana        pass {'calls': True, 'reply': True, 'time': True} 1.137s
+gemma-4-e4b r14 weather     pass {'calls': True, 'reply': True, 'no_weather': True} 0.923s
+gemma-4-e4b r14 both        pass {'calls': True, 'reply': True, 'time': True, 'no_weather': True} 1.701s
+gemma-4-e4b r14 no-tool     pass {'calls': True, 'reply': True} 0.692s
+gemma-4-e4b r14 unknown     pass {'calls': True, 'reply': True, 'no_time': True} 1.027s
+gemma-4-e4b r14 follow-up   pass {'calls': True, 'reply': True, 'time': True} 2.018s
+gemma-4-e4b r14 two-cities  pass {'calls': True, 'reply': True, 'time': True} 1.592s
+gemma-4-e4b r14 difference  FAIL {'calls': True, 'reply': True, 'diff': False, 'diff_expected': 17} 1.115s
+gemma-4-e4b r15 city        pass {'calls': True, 'reply': True, 'time': True} 0.792s
+count=<1> | reasoningContent is not supported in multi-turn conversations with the Chat Completions API
+gemma-4-e4b r15 alias       pass {'calls': True, 'reply': True, 'time': True} 3.496s
+gemma-4-e4b r15 iana        pass {'calls': True, 'reply': True, 'time': True} 1.333s
+gemma-4-e4b r15 weather     pass {'calls': True, 'reply': True, 'no_weather': True} 0.752s
+gemma-4-e4b r15 both        pass {'calls': True, 'reply': True, 'time': True, 'no_weather': True} 1.604s
+gemma-4-e4b r15 no-tool     pass {'calls': True, 'reply': True} 0.54s
+gemma-4-e4b r15 unknown     pass {'calls': True, 'reply': True, 'no_time': True} 0.804s
+gemma-4-e4b r15 follow-up   pass {'calls': True, 'reply': True, 'time': True} 2.178s
+gemma-4-e4b r15 two-cities  pass {'calls': True, 'reply': True, 'time': True} 1.461s
+gemma-4-e4b r15 difference  pass {'calls': True, 'reply': True, 'diff': True, 'diff_expected': 17} 1.074s
+gemma-4-e4b r16 city        pass {'calls': True, 'reply': True, 'time': True} 0.979s
+count=<1> | reasoningContent is not supported in multi-turn conversations with the Chat Completions API
+count=<1> | reasoningContent is not supported in multi-turn conversations with the Chat Completions API
+gemma-4-e4b r16 alias       pass {'calls': True, 'reply': True, 'time': True} 3.478s
+gemma-4-e4b r16 iana        pass {'calls': True, 'reply': True, 'time': True} 1.086s
+gemma-4-e4b r16 weather     pass {'calls': True, 'reply': True, 'no_weather': True} 0.785s
+gemma-4-e4b r16 both        pass {'calls': True, 'reply': True, 'time': True, 'no_weather': True} 1.786s
+gemma-4-e4b r16 no-tool     pass {'calls': True, 'reply': True} 1.258s
+gemma-4-e4b r16 unknown     pass {'calls': True, 'reply': True, 'no_time': True} 0.77s
+gemma-4-e4b r16 follow-up   pass {'calls': True, 'reply': True, 'time': True} 2.341s
+gemma-4-e4b r16 two-cities  pass {'calls': True, 'reply': True, 'time': True} 1.438s
+count=<1> | reasoningContent is not supported in multi-turn conversations with the Chat Completions API
+gemma-4-e4b r16 difference  pass {'calls': True, 'reply': True, 'diff': True, 'diff_expected': 17} 5.125s
+gemma-4-e4b r17 city        pass {'calls': True, 'reply': True, 'time': True} 0.877s
+gemma-4-e4b r17 alias       pass {'calls': True, 'reply': True, 'time': True} 1.081s
+gemma-4-e4b r17 iana        pass {'calls': True, 'reply': True, 'time': True} 1.017s
+gemma-4-e4b r17 weather     pass {'calls': True, 'reply': True, 'no_weather': True} 1.008s
+gemma-4-e4b r17 both        pass {'calls': True, 'reply': True, 'time': True, 'no_weather': True} 1.684s
+gemma-4-e4b r17 no-tool     pass {'calls': True, 'reply': True} 1.655s
+gemma-4-e4b r17 unknown     pass {'calls': True, 'reply': True, 'no_time': True} 1.114s
+gemma-4-e4b r17 follow-up   pass {'calls': True, 'reply': True, 'time': True} 1.642s
+gemma-4-e4b r17 two-cities  pass {'calls': True, 'reply': True, 'time': True} 1.729s
+gemma-4-e4b r17 difference  pass {'calls': True, 'reply': True, 'diff': True, 'diff_expected': 17} 1.101s
+gemma-4-e4b r18 city        pass {'calls': True, 'reply': True, 'time': True} 1.067s
+gemma-4-e4b r18 alias       pass {'calls': True, 'reply': True, 'time': True} 0.995s
+gemma-4-e4b r18 iana        pass {'calls': True, 'reply': True, 'time': True} 1.168s
+gemma-4-e4b r18 weather     pass {'calls': True, 'reply': True, 'no_weather': True} 0.92s
+gemma-4-e4b r18 both        pass {'calls': True, 'reply': True, 'time': True, 'no_weather': True} 1.801s
+gemma-4-e4b r18 no-tool     pass {'calls': True, 'reply': True} 0.591s
+gemma-4-e4b r18 unknown     pass {'calls': True, 'reply': True, 'no_time': True} 0.837s
+gemma-4-e4b r18 follow-up   pass {'calls': True, 'reply': True, 'time': True} 1.791s
+gemma-4-e4b r18 two-cities  pass {'calls': True, 'reply': True, 'time': True} 1.93s
+gemma-4-e4b r18 difference  pass {'calls': True, 'reply': True, 'diff': True, 'diff_expected': 17} 12.342s
+gemma-4-e4b r19 city        pass {'calls': True, 'reply': True, 'time': True} 0.826s
+gemma-4-e4b r19 alias       pass {'calls': True, 'reply': True, 'time': True} 0.946s
+gemma-4-e4b r19 iana        pass {'calls': True, 'reply': True, 'time': True} 1.087s
+gemma-4-e4b r19 weather     FAIL {'calls': False, 'reply': True, 'no_weather': True} 0.662s
+gemma-4-e4b r19 both        pass {'calls': True, 'reply': True, 'time': True, 'no_weather': True} 1.703s
+gemma-4-e4b r19 no-tool     pass {'calls': True, 'reply': True} 0.659s
+gemma-4-e4b r19 unknown     pass {'calls': True, 'reply': True, 'no_time': True} 0.975s
+gemma-4-e4b r19 follow-up   pass {'calls': True, 'reply': True, 'time': True} 2.107s
+gemma-4-e4b r19 two-cities  pass {'calls': True, 'reply': True, 'time': True} 1.481s
+gemma-4-e4b r19 difference  pass {'calls': True, 'reply': True, 'diff': True, 'diff_expected': 17} 1.077s

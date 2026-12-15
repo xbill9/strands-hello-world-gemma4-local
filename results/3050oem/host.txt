@@ -6,3 +6,7 @@ strands-agents 1.69.0
 llama-server 7182ef71e same serve.sh as the 1650 Ti runs (CTX 32768, -ngl 99, draft-mtp n-max 1 for E2B, 2 for E4B)
 NVIDIA GeForce RTX 3050 OEM, 8192 MiB, 615.78.08
 host: gpu, Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz
+E4B arms (results/3050oem/e4b-{repack-none,google-none,google-q4x}*.jsonl; repack-q4x = e4b*.jsonl), serve.sh with GGUF= / DRAFT=0, SHA-256:
+  repack  5462cc102b7d22c4748f9b8e82091f2ae064e10a45525151af6f9a7d0da7caf9 /home/xbill/models/gemma-4-E4B-it-qat-q4_0-exact/gemma-4-E4B-it-q4_0-exact.gguf
+  google  676c35070db6dbe52f93e9c864ee0fba4eddea94b9c875d9cb10daff453fbaee /home/xbill/models/gemma-4-E4B-it-qat-q4_0-google/gemma-4-E4B_q4_0-it.gguf (google/gemma-4-E4B-it-qat-q4_0-gguf @ 4b4a2c1)
+  drafter dc965cb963e56b86fbc04db8efec83163886085e88514574650a57fa55a2ee24 /home/xbill/models/gemma-4-E4B-it-qat-assistant/gemma-4-E4B-it-qat-assistant-q4_0-exact.gguf
