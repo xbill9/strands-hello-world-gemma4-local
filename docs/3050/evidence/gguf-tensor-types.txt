@@ -1,0 +1,14 @@
+repack: 666 tensors
+  Q4_0: 345 tensors, 4003 MiB
+  F32: 321 tensors, 2 MiB
+  largest: per_layer_token_embd.weight Q4_0 1512 MiB
+  largest: token_embd.weight Q4_0 360 MiB
+  largest: per_layer_model_proj.weight Q4_0 15 MiB
+google: 666 tensors
+  Q6_K: 2 tensors, 2730 MiB
+  Q4_0: 342 tensors, 2116 MiB
+  F16: 1 tensors, 52 MiB
+  F32: 321 tensors, 2 MiB
+  largest: per_layer_token_embd.weight Q6_K 2205 MiB
+  largest: token_embd.weight Q6_K 525 MiB
+  largest: per_layer_model_proj.weight F16 52 MiB

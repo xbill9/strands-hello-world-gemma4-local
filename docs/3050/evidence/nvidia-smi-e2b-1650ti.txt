@@ -1,0 +1,1 @@
+card memory with the E2B server up (serve.sh e2b): 1761 MiB

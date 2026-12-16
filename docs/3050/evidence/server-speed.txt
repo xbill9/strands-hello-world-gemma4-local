@@ -1,0 +1,5 @@
+server-e2b.log: 1322 requests, generated 46249 tokens at 162.2 tok/s, read 70226 prompt tokens at 1183 tok/s, drafter accepted 20937 of 24468 (0.856)
+server-e4b-google-none.log: 1381 requests, generated 41021 tokens at 55.9 tok/s, read 69566 prompt tokens at 630 tok/s
+server-e4b-google-q4x.log: 1375 requests, generated 40521 tokens at 114.3 tok/s, read 69413 prompt tokens at 617 tok/s, drafter accepted 23712 of 31274 (0.758)
+server-e4b.log: 1335 requests, generated 40061 tokens at 123.3 tok/s, read 69611 prompt tokens at 641 tok/s, drafter accepted 23507 of 30888 (0.761)
+server-e4b-repack-none.log: 1375 requests, generated 43263 tokens at 60.0 tok/s, read 69954 prompt tokens at 655 tok/s

@@ -1,10 +1,14 @@
-"""Pass counts per model and case, and every failure sorted into one kind, from results/*.jsonl."""
+"""Pass counts per model and case, and every failure sorted into one kind, from results/*.jsonl.
+
+python3 eval/summary.py [DIR]     (default results/; results/3050oem for the RTX 3050 runs)
+"""
 
 import json
 import collections
 import glob
 import os
 import re
+import sys
 
 KINDS = [
     "empty reply after tool calls",
@@ -33,13 +37,12 @@ def kind(r):
 
 
 def main():
-    for f in sorted(
-        glob.glob(
-            os.path.join(
-                os.path.dirname(os.path.abspath(__file__)), "..", "results", "*.jsonl"
-            )
-        )
-    ):
+    d = (
+        sys.argv[1]
+        if len(sys.argv) > 1
+        else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results")
+    )
+    for f in sorted(glob.glob(os.path.join(d, "*.jsonl"))):
         with open(f) as fh:
             R = [json.loads(line) for line in fh]
         name = os.path.basename(f)[:-6]

@@ -1,0 +1,4 @@
+# SHA-256 on the RTX 3050 host against MODEL_SHA256 in the 1650 Ti rigs' tpu.env
+2b want=419db9a6bf3bc15d770c85ccf9216827aa88c64fe8f3d72fbe5674f48efe2dc8 got=419db9a6bf3bc15d770c85ccf9216827aa88c64fe8f3d72fbe5674f48efe2dc8
+4b want=5462cc102b7d22c4748f9b8e82091f2ae064e10a45525151af6f9a7d0da7caf9 got=5462cc102b7d22c4748f9b8e82091f2ae064e10a45525151af6f9a7d0da7caf9
+google got=676c35070db6dbe52f93e9c864ee0fba4eddea94b9c875d9cb10daff453fbaee

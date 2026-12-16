@@ -1,0 +1,14 @@
+drafter speedup, median s per case without / with the drafter (RTX 3050, E4B):
+  repack (2 tools): 1.02 / 0.62 = 1.66x
+  repack-retry: 1.11 / 0.65 = 1.72x
+  repack-retry-difftool: 1.14 / 0.67 = 1.70x
+  google (2 tools): 1.06 / 0.66 = 1.61x
+  google-retry: 1.13 / 0.68 = 1.66x
+  google-retry-difftool: 1.19 / 0.73 = 1.64x
+generation speed with / without the drafter, from server-speed.txt:
+  repack: 123.3 / 60.0 = 2.06x
+  google: 114.3 / 55.9 = 2.04x
+card memory, Google's file minus the repack (card-memory.txt): with drafter 204 MiB, without 204 MiB
+file size, Google's minus the repack (file-sizes.txt): 939245568 bytes = 896 MiB
+3050 e2b runs, all settings: 600
+runs on the RTX 3050 in total: 3000 in 15 files

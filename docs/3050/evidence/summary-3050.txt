@@ -1,0 +1,75 @@
+== e2b-retry-difftool: 195 of 200 passed, median 0.50 s per case
+   city 19/20  alias 20/20  iana 19/20  weather 20/20  both 20/20  no-tool 20/20  unknown 20/20  follow-up 20/20  two-cities 17/20  difference 20/20
+   failures: empty reply after tool calls 2, other 3
+   hour differences stated: {'17': 20} (expected 17)
+   weather answered without calling the tool: 0, of which no weather given: 0
+== e2b-retry: 197 of 200 passed, median 0.50 s per case
+   city 19/20  alias 20/20  iana 20/20  weather 20/20  both 20/20  no-tool 20/20  unknown 20/20  follow-up 20/20  two-cities 20/20  difference 18/20
+   failures: empty reply after tool calls 1, wrong hour difference 2
+   hour differences stated: {'17': 18, '08': 1, '16': 1} (expected 17)
+   weather answered without calling the tool: 0, of which no weather given: 0
+== e2b: 182 of 200 passed, median 0.47 s per case
+   city 16/20  alias 19/20  iana 18/20  weather 20/20  both 19/20  no-tool 20/20  unknown 20/20  follow-up 18/20  two-cities 14/20  difference 18/20
+   failures: empty reply after tool calls 14, wrong hour difference 2, other 2
+   hour differences stated: {'17': 18, '16': 2} (expected 17)
+   weather answered without calling the tool: 0, of which no weather given: 0
+== e4b-google-none-retry-difftool: 181 of 200 passed, median 1.19 s per case
+   city 18/20  alias 18/20  iana 20/20  weather 14/20  both 19/20  no-tool 20/20  unknown 20/20  follow-up 13/20  two-cities 20/20  difference 19/20
+   failures: empty reply after tool calls 4, no tool call 7, other 8
+   hour differences stated: {'17': 19} (expected 17)
+   weather answered without calling the tool: 6, of which no weather given: 6
+== e4b-google-none-retry: 163 of 200 passed, median 1.13 s per case
+   city 17/20  alias 16/20  iana 17/20  weather 13/20  both 17/20  no-tool 20/20  unknown 20/20  follow-up 18/20  two-cities 20/20  difference 5/20
+   failures: empty reply after tool calls 8, no tool call 10, wrong hour difference 15, other 4
+   hour differences stated: {'5': 6, '16': 9, '17': 5} (expected 17)
+   weather answered without calling the tool: 7, of which no weather given: 7
+== e4b-google-none: 122 of 200 passed, median 1.06 s per case
+   city 6/20  alias 11/20  iana 15/20  weather 10/20  both 18/20  no-tool 20/20  unknown 18/20  follow-up 10/20  two-cities 8/20  difference 6/20
+   failures: empty reply after tool calls 42, no tool call 13, wrong hour difference 13, other 10
+   hour differences stated: {'5': 9, '17': 5, '24': 1, '16': 3, '1': 1} (expected 17)
+   weather answered without calling the tool: 10, of which no weather given: 10
+== e4b-google-q4x-retry-difftool: 179 of 200 passed, median 0.73 s per case
+   city 19/20  alias 17/20  iana 19/20  weather 11/20  both 18/20  no-tool 20/20  unknown 20/20  follow-up 18/20  two-cities 18/20  difference 19/20
+   failures: empty reply after tool calls 8, no tool call 11, other 2
+   hour differences stated: {'17': 19} (expected 17)
+   weather answered without calling the tool: 9, of which no weather given: 9
+== e4b-google-q4x-retry: 176 of 200 passed, median 0.68 s per case
+   city 19/20  alias 19/20  iana 18/20  weather 15/20  both 18/20  no-tool 20/20  unknown 20/20  follow-up 17/20  two-cities 20/20  difference 10/20
+   failures: empty reply after tool calls 3, no tool call 7, wrong hour difference 10, other 4
+   hour differences stated: {'16': 4, '17': 10, '5': 6} (expected 17)
+   weather answered without calling the tool: 5, of which no weather given: 5
+== e4b-google-q4x: 151 of 200 passed, median 0.66 s per case
+   city 15/20  alias 11/20  iana 12/20  weather 13/20  both 18/20  no-tool 20/20  unknown 19/20  follow-up 14/20  two-cities 16/20  difference 13/20
+   failures: empty reply after tool calls 24, no tool call 11, wrong hour difference 7, other 7
+   hour differences stated: {'5': 5, '17': 13, '16': 1, '13': 1} (expected 17)
+   weather answered without calling the tool: 7, of which no weather given: 7
+== e4b-repack-none-retry-difftool: 179 of 200 passed, median 1.15 s per case
+   city 17/20  alias 17/20  iana 20/20  weather 12/20  both 19/20  no-tool 20/20  unknown 20/20  follow-up 17/20  two-cities 20/20  difference 17/20
+   failures: empty reply after tool calls 7, no tool call 9, other 5
+   hour differences stated: {'17': 17} (expected 17)
+   weather answered without calling the tool: 8, of which no weather given: 8
+== e4b-repack-none-retry: 184 of 200 passed, median 1.11 s per case
+   city 19/20  alias 19/20  iana 20/20  weather 15/20  both 20/20  no-tool 20/20  unknown 20/20  follow-up 18/20  two-cities 20/20  difference 13/20
+   failures: empty reply after tool calls 2, no tool call 5, wrong hour difference 7, other 2
+   hour differences stated: {'17': 13, '16': 1, '5': 6} (expected 17)
+   weather answered without calling the tool: 5, of which no weather given: 5
+== e4b-repack-none: 142 of 200 passed, median 1.02 s per case
+   city 10/20  alias 16/20  iana 12/20  weather 14/20  both 17/20  no-tool 20/20  unknown 17/20  follow-up 11/20  two-cities 15/20  difference 10/20
+   failures: empty reply after tool calls 32, no tool call 9, wrong hour difference 8, other 9
+   hour differences stated: {'17': 10, '5': 7, '16': 1} (expected 17)
+   weather answered without calling the tool: 6, of which no weather given: 6
+== e4b-retry-difftool: 188 of 200 passed, median 0.68 s per case
+   city 18/20  alias 19/20  iana 20/20  weather 17/20  both 17/20  no-tool 20/20  unknown 20/20  follow-up 17/20  two-cities 20/20  difference 20/20
+   failures: empty reply after tool calls 3, no tool call 5, wrong or extra tool calls 1, other 3
+   hour differences stated: {'17': 20} (expected 17)
+   weather answered without calling the tool: 3, of which no weather given: 3
+== e4b-retry: 181 of 200 passed, median 0.65 s per case
+   city 19/20  alias 19/20  iana 19/20  weather 13/20  both 20/20  no-tool 20/20  unknown 20/20  follow-up 19/20  two-cities 20/20  difference 12/20
+   failures: empty reply after tool calls 3, no tool call 7, wrong hour difference 8, other 1
+   hour differences stated: {'17': 12, '5': 5, '16': 3} (expected 17)
+   weather answered without calling the tool: 7, of which no weather given: 7
+== e4b: 146 of 200 passed, median 0.62 s per case
+   city 8/20  alias 10/20  iana 16/20  weather 13/20  both 19/20  no-tool 20/20  unknown 18/20  follow-up 12/20  two-cities 15/20  difference 15/20
+   failures: empty reply after tool calls 34, no tool call 10, wrong hour difference 4, other 6
+   hour differences stated: {'17': 15, '5': 4} (expected 17)
+   weather answered without calling the tool: 7, of which no weather given: 7

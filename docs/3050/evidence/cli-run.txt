@@ -1,0 +1,17 @@
+$ date; make run   (RTX 3050, serve.sh e2b)
+Wed Dec 16 09:50:35 AM EST 2026
+weather_time_agent on gemma-4-e2b - empty line or Ctrl-D quits
+
+[user]: [weather_time_agent]: 
+Tool #1: get_current_time
+The current time in Tokyo is 2026-12-16 23:50:36 JST+0900.
+
+[user]: [weather_time_agent]: 
+Tool #2: get_time_difference
+Tokyo is 17 hours ahead of Los Angeles.
+
+[user]: [weather_time_agent]: 
+Tool #3: get_weather
+I am unable to provide the weather for Paris today because I do not have a live weather data provider configured.
+
+[user]: 

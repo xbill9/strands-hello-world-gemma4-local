@@ -1,0 +1,6 @@
+card memory, serve.sh e2b GGUF=rig default DRAFT=1, after /health: 1783 MiB 1 drafter process
+card memory, serve.sh e2b GGUF=rig default DRAFT=0, after /health: 1687 MiB 0 drafter process
+card memory, serve.sh e4b GGUF=rig default DRAFT=1, after /health: 3413 MiB 1 drafter process
+card memory, serve.sh e4b GGUF=rig default DRAFT=0, after /health: 3315 MiB 0 drafter process
+card memory, serve.sh e4b GGUF=/home/xbill/models/gemma-4-E4B-it-qat-q4_0-google/gemma-4-E4B_q4_0-it.gguf DRAFT=1, after /health: 3617 MiB 1 drafter process
+card memory, serve.sh e4b GGUF=/home/xbill/models/gemma-4-E4B-it-qat-q4_0-google/gemma-4-E4B_q4_0-it.gguf DRAFT=0, after /health: 3519 MiB 0 drafter process

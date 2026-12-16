@@ -1,0 +1,7 @@
+# from gemma4-dev /home/xbill/gemma4-dev/local-llamacpp-1650ti-4b-q4_0/benchmarks/runs/2026-11-25-thinking-e4b-1650ti (1650 Ti GSM8K thinking run)
+$ cat weights.sha256
+repack 5462cc102b7d22c4748f9b8e82091f2ae064e10a45525151af6f9a7d0da7caf9
+google 676c35070db6dbe52f93e9c864ee0fba4eddea94b9c875d9cb10daff453fbaee
+drafter dc965cb963e56b86fbc04db8efec83163886085e88514574650a57fa55a2ee24
+$ grep google-none NOTES.md
+| `google-none` | `google/gemma-4-E4B-it-qat-q4_0-gguf` @ `4b4a2c1` | none |

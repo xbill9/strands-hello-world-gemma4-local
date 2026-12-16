@@ -1,0 +1,2 @@
+4215695712 /home/xbill/models/gemma-4-E4B-it-qat-q4_0-exact/gemma-4-E4B-it-q4_0-exact.gguf
+5154941280 /home/xbill/models/gemma-4-E4B-it-qat-q4_0-google/gemma-4-E4B_q4_0-it.gguf
