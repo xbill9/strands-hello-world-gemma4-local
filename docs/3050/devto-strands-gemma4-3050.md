@@ -18,7 +18,7 @@ https://github.com/xbill9/strands-hello-world-gemma4-local
 
 **The RTX 3050 runs a question 1.8 to 2.5 times faster.** E2B takes 0.47 to 0.50 seconds per case at the median against 0.90 to 0.95 on the 1650 Ti. E4B takes 0.62 to 0.67 against 1.47 to 1.57. The larger model gains more.
 
-**The answers are the same on both cards.** In all six settings the pass counts differ by at most 15 of 200, and no difference is bigger than chance (the lowest Fisher p is 0.0972). With a retry for empty turns and a `get_time_difference` tool, E2B scores 199 and 195 of 200 and E4B 185 and 188.
+**The answers are the same on both cards.** In all six settings the pass counts agree within chance. The largest gap is E4B with two tools, 161 of 200 on the laptop against 146 on the 3050 (Fisher p = 0.0972). With a retry for empty turns and a `get_time_difference` tool, E2B scores 199 and 195 of 200 and E4B 185 and 188.
 
 **The drafter is worth about 1.7 times on E4B.** It doubles generation speed, from 60.0 to 123.3 tokens per second on the repack, and cuts the median time per case from 1.14 to 0.67 seconds. It accepted 76% of the tokens it drafted, on both files.
 
